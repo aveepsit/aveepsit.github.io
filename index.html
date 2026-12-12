@@ -23,6 +23,7 @@
   --on-accent:light-dark(#ffffff,#0c1822);
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -30,7 +31,8 @@ body{margin:0;border-top:4px solid var(--cyan);background:var(--bg);color:var(--
 a{color:var(--accent);text-decoration-color:var(--cyan);text-underline-offset:3px}
 a:hover{color:var(--accent-hover)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.page{max-width:880px;margin:0 auto;padding:0 24px}
+.page{max-width:1240px;margin:0 auto;padding:0 24px}
+.col{max-width:640px}
 
 header{padding:96px 0 56px}
 h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.01em;margin:0;overflow-wrap:break-word;min-width:0}
@@ -47,45 +49,78 @@ h2{font-size:26px;font-weight:500;line-height:1.2;margin:0 0 24px}
 h3{font-size:19px;font-weight:600;line-height:1.3;margin:0}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.9em;font-weight:500;color:var(--cyan)}
 time,.date{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink-3)}
-
 .employer{margin:0 0 8px}
 .employer p{margin:4px 0 0;color:var(--ink-2)}
-.role,.rows>div,.certs li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line)}
+.role,.rows>div,.certs li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:4px 28px;border-top:1px solid var(--line)}
 .role{padding:24px 0}
 .rows>div,.certs li{padding:12px 0}
 .role:first-of-type,.rows>div:first-child,.certs li:first-child{border-top:0;padding-top:0}
 .role time{padding-top:3px}
 .role ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2)}
-.role li{margin:6px 0;max-width:66ch}
+.role li{margin:6px 0}
 .role li::marker{color:var(--cyan)}
 .school{margin:4px 0 0;color:var(--ink-2)}
-
 .project{background:var(--panel);border-top:0;border-radius:8px;padding:32px;margin:0 0 48px}
-.project p{margin:8px 0 0;color:var(--ink-2);max-width:66ch}
+.project p{margin:8px 0 0;color:var(--ink-2)}
 .project .meta{font-size:15px;color:var(--ink-3)}
-
 dl{margin:0}
 dt{font-weight:500}
 dd{margin:0;color:var(--ink-2)}
 .certs{list-style:none;margin:0;padding:0}
 .certs .date{padding-top:2px}
-
 footer{border-top:1px solid var(--line);padding:48px 0 96px}
-footer p{margin:0 0 24px;color:var(--ink-2);max-width:52ch}
+footer p{margin:0 0 24px;color:var(--ink-2)}
 footer .contact{margin-top:0}
+
+/* The stack visual. Desktop: pinned beside the text for the whole page. */
+.visual{position:relative;height:300px;margin:40px 0 0;pointer-events:none}
+.visual canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease)}
+.labels{position:absolute;inset:0;opacity:0;transition:opacity .8s var(--ease)}
+.labels span{position:absolute;left:0;top:0;padding-right:10px;font-size:13px;color:var(--ink-2);white-space:nowrap;will-change:transform}
+.has-3d .visual canvas,.has-3d .labels{opacity:1}
+.has-3d .lite{opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+@media (min-width:1000px){
+  .visual{position:fixed;top:0;right:0;left:calc(max(0px, (100vw - 1240px) / 2) + 24px + 640px + 32px);height:100vh;margin:0;z-index:0}
+  .page{position:relative;z-index:1}
+}
+
+/* Light version: plain CSS 3D, used on phones, without WebGL, with reduced motion or with scripts off. */
+.lite{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;transition:opacity .6s var(--ease)}
+.tower{position:relative;width:150px;height:150px;transform-style:preserve-3d;transform:translateY(40px) rotateX(58deg) rotateZ(-38deg)}
+.slab{position:absolute;inset:0;background:var(--panel);border:1.5px solid var(--accent);border-radius:6px;transform-style:preserve-3d;opacity:.92}
+.slab:nth-child(1){transform:translateZ(0)}
+.slab:nth-child(2){transform:translateZ(46px)}
+.slab:nth-child(3){transform:translateZ(92px)}
+.slab i{position:absolute;width:22px;height:22px;background:var(--accent);border-radius:3px}
+.slab i:nth-child(1){left:18px;top:18px}.slab i:nth-child(2){right:18px;top:64px}.slab i:nth-child(3){left:64px;bottom:18px}
+.pkt{position:absolute;left:73px;top:73px;width:8px;height:8px;border-radius:50%;background:var(--cyan);transform:translateZ(4px)}
+.pkt:nth-of-type(2){left:28px;top:28px}
+@media (min-width:1000px){.lite{place-items:center start;padding-left:18%}.tower{width:220px;height:220px;transform:rotateX(58deg) rotateZ(-38deg)}.slab:nth-child(2){transform:translateZ(70px)}.slab:nth-child(3){transform:translateZ(140px)}.slab i{width:30px;height:30px}.pkt{left:106px;top:106px}}
+
+/* Motion, only when allowed. Without scripts everything is simply visible. */
+@media (prefers-reduced-motion:no-preference){
+  .pkt{animation:rise 3.2s var(--ease) infinite}
+  .pkt:nth-of-type(2){animation-delay:1.6s}
+  @keyframes rise{0%{transform:translateZ(4px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateZ(var(--top,96px));opacity:0}}
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media (min-width:1000px){.pkt{--top:144px}}
 
 @media (max-width:640px){
   body{font-size:16px}
-  header{padding:56px 0 40px}
+  header{padding:56px 0 24px}
   section{padding:40px 0}
   .role,.rows>div,.certs li{grid-template-columns:minmax(0,1fr);gap:2px}
   .role{padding:20px 0}
   .addr{flex-basis:100%}
   .project{padding:24px 20px;margin-bottom:40px}
+  .visual{height:240px;margin-top:32px}
 }
 @media print{
   :root{color-scheme:light}
   body{font-size:11pt}
+  .visual{display:none}
   header{padding:0 0 16px}
   section,footer{padding:16px 0}
   .role{break-inside:avoid}
@@ -94,9 +129,8 @@ footer .contact{margin-top:0}
 </style>
 </head>
 <body>
-<div class="page">
-
-<header>
+<div class="page"><div class="col">
+<header data-section="top">
   <h1>Aveepsit Chowdhury</h1>
   <p class="lede"><strong>Senior full-stack engineer in Pune.</strong> Six years building React, Node.js and NestJS platforms on AWS and Azure, and now adding LLM features with the OpenAI SDK, LangChain and CrewAI. I'm looking for a full-stack AI engineering role.</p>
   <div class="contact">
@@ -105,9 +139,14 @@ footer .contact{margin-top:0}
     <a class="plain" href="https://github.com/aveepsit" target="_blank" rel="noopener">GitHub</a>
     <span class="addr">aveepsitchowdhury@gmail.com</span>
   </div>
+  <div class="visual" aria-hidden="true">
+  <div class="lite"><div class="tower"><div class="slab"><i></i><i></i><i></i><span class="pkt"></span><span class="pkt"></span></div><div class="slab"><i></i><i></i><i></i></div><div class="slab"><i></i><i></i><i></i></div></div></div>
+  <canvas></canvas>
+  <div class="labels"></div>
+</div>
 </header>
 
-<section aria-labelledby="exp">
+<section class="reveal" data-section="experience" aria-labelledby="exp">
   <h2 id="exp">Experience</h2>
   <div class="employer">
     <h3>Tata Consultancy Services</h3>
@@ -157,14 +196,14 @@ footer .contact{margin-top:0}
   </div>
 </section>
 
-<section class="project" aria-labelledby="proj">
+<section class="project reveal" data-section="project" aria-labelledby="proj">
   <h2 id="proj">Project in progress</h2>
   <h3>Customer Complaint Manager</h3>
   <p>A GenAI tool that sorts customer complaints by category and priority, then routes each one to the right team. It uses sentiment analysis and calls OpenAI and OpenAI-compatible APIs through the OpenAI SDK.</p>
   <p class="meta">Python, OpenAI SDK. <a href="https://youtu.be/OW7M10YPp-g" target="_blank" rel="noopener">Watch the demo on YouTube</a></p>
 </section>
 
-<section aria-labelledby="skills">
+<section class="reveal" data-section="skills" aria-labelledby="skills">
   <h2 id="skills">Skills</h2>
   <dl class="rows">
     <div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, Python, SQL, NoSQL</dd></div>
@@ -177,7 +216,7 @@ footer .contact{margin-top:0}
   </dl>
 </section>
 
-<section aria-labelledby="certs">
+<section class="reveal" data-section="certs" aria-labelledby="certs">
   <h2 id="certs">Certifications</h2>
   <ul class="certs">
     <li><span class="date">Jun 2026</span><span>Databricks Data Analyst Associate</span></li>
@@ -189,7 +228,7 @@ footer .contact{margin-top:0}
   </ul>
 </section>
 
-<section aria-labelledby="edu">
+<section class="reveal" data-section="edu" aria-labelledby="edu">
   <h2 id="edu">Education</h2>
   <div class="role">
     <time>2016 to 2020</time>
@@ -200,7 +239,7 @@ footer .contact{margin-top:0}
   </div>
 </section>
 
-<footer>
+<footer class="reveal" data-section="contact">
   <h2>Contact</h2>
   <p>Email is the fastest way to reach me.</p>
   <div class="contact">
@@ -209,7 +248,49 @@ footer .contact{margin-top:0}
     <a class="plain" href="https://github.com/aveepsit" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
+</div></div>
+<script type="module">
+const root = document.documentElement;
+root.classList.add('js'); // only now may sections start hidden for the fade-in
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const wide = matchMedia('(min-width: 1000px) and (pointer: fine)');
+const sections = [...document.querySelectorAll('[data-section]')];
 
-</div>
+// Fade sections in as they arrive.
+if (!reduce.matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+}
+
+// The WebGL stack loads only on wide screens with a mouse, motion allowed and no data saver.
+const saveData = navigator.connection && navigator.connection.saveData;
+if (wide.matches && !reduce.matches && !saveData) {
+  const go = async () => {
+    try {
+      const { start } = await import('./assets/scene.js');
+      const scene = start(document.querySelector('.visual canvas'), document.querySelector('.visual .labels'));
+      if (!scene) return;
+      root.classList.add('has-3d');
+      const update = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        scene.set({ progress: max > 0 ? scrollY / max : 0 });
+      };
+      addEventListener('scroll', update, { passive: true });
+      update();
+      addEventListener('pointermove', (e) => scene.set({ px: e.clientX / innerWidth * 2 - 1, py: e.clientY / innerHeight * 2 - 1 }), { passive: true });
+      const so = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) scene.set({ section: e.target.dataset.section });
+      }), { rootMargin: '-45% 0px -45% 0px' });
+      sections.forEach((s) => so.observe(s));
+    } catch (e) { /* the light version stays */ }
+  };
+  if (document.readyState === 'complete') (window.requestIdleCallback || setTimeout)(go);
+  else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(go));
+}
+</script>
 </body>
 </html>
