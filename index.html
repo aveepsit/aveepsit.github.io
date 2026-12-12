@@ -122,6 +122,7 @@ footer .contact{margin-top:0}
   .addr{flex-basis:100%}
   .project{padding:24px 20px;margin-bottom:40px}
   .visual{height:240px;margin-top:32px}
+  .labels{display:none}
 }
 @media print{
   :root{color-scheme:light}
@@ -272,15 +273,21 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
 }
 
-// The WebGL stack loads only on wide screens with a mouse, motion allowed and no data saver.
+// The WebGL stack: the full version on wide screens with a mouse, a lighter one on phones.
+// Never with reduced motion or data saver; then the CSS version stays.
 const saveData = navigator.connection && navigator.connection.saveData;
-if (wide.matches && !reduce.matches && !saveData) {
+if (!reduce.matches && !saveData) {
+  const mobile = !wide.matches;
   const go = async () => {
     try {
       const { start } = await import('./assets/scene.js');
-      const scene = start(document.querySelector('.visual canvas'), document.querySelector('.visual .labels'));
+      const visual = document.querySelector('.visual');
+      const scene = start(visual.querySelector('canvas'), visual.querySelector('.labels'), { mobile });
       if (!scene) return;
       root.classList.add('has-3d');
+      // Stop drawing while the visual is off screen.
+      new IntersectionObserver((es) => scene.pause(!es[0].isIntersecting)).observe(visual);
+      if (mobile) return;
       const update = () => {
         const max = document.documentElement.scrollHeight - innerHeight;
         scene.set({ progress: max > 0 ? scrollY / max : 0 });
@@ -292,10 +299,11 @@ if (wide.matches && !reduce.matches && !saveData) {
         if (e.isIntersecting) scene.set({ section: e.target.dataset.section });
       }), { rootMargin: '-45% 0px -45% 0px' });
       sections.forEach((s) => so.observe(s));
-    } catch (e) { /* the light version stays */ }
+    } catch (e) { /* the CSS version stays */ }
   };
-  if (document.readyState === 'complete') (window.requestIdleCallback || setTimeout)(go);
-  else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(go));
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 200));
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later);
 }
 </script>
 </body>

@@ -13,7 +13,8 @@ document.body.appendChild(probe);
 const css = (name) => { probe.style.color = `var(${name})`; return getComputedStyle(probe).color; };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export function start(canvas, labelsEl) {
+export function start(canvas, labelsEl, opts = {}) {
+  const mobile = !!opts.mobile; // phones: lower resolution, fewer packets, turns on its own
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -21,7 +22,7 @@ export function start(canvas, labelsEl) {
     return false;
   }
   if (!renderer.getContext()) return false;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.75));
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(28, 1, 0.1, 100);
@@ -92,19 +93,20 @@ export function start(canvas, labelsEl) {
   stack.add(linkLines);
 
   // Packets: some travel along links, some loop around the data layer like an event stream.
-  const packetGeo = new SphereGeometry(0.075, 12, 8);
+  const packetGeo = new SphereGeometry(mobile ? 0.09 : 0.075, mobile ? 8 : 12, mobile ? 6 : 8);
   const packetMat = new MeshBasicMaterial({ color: palette.cyan, transparent: true });
   const packets = [];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < (mobile ? 6 : 14); i++) {
     const m = new Mesh(packetGeo, packetMat);
     stack.add(m);
     packets.push({ m, link: links[i % links.length], t: Math.random(), speed: 0.25 + Math.random() * 0.25, up: i % 2 === 0 });
   }
   const stream = [];
-  for (let i = 0; i < 6; i++) {
+  const nStream = mobile ? 3 : 6;
+  for (let i = 0; i < nStream; i++) {
     const m = new Mesh(packetGeo, packetMat);
     stack.add(m);
-    stream.push({ m, t: i / 6 });
+    stream.push({ m, t: i / nStream });
   }
 
   const a = new Vector3(), b = new Vector3(), v = new Vector3();
@@ -125,16 +127,18 @@ export function start(canvas, labelsEl) {
     camera.updateProjectionMatrix();
   };
 
-  let last = performance.now(), running = true, raf = 0;
+  const t0 = performance.now();
+  let last = t0, running = true, paused = false, raf = 0;
   const frame = (now) => {
     raf = 0;
-    if (!running) return;
+    if (!running || paused) return;
+    const elapsed = (now - t0) / 1000;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     resize();
     const k = 1 - Math.pow(0.002, dt); // smooth follow, frame-rate independent
 
-    const llmOn = state.section === 'project' || state.section === 'skills' || state.section === 'certs' || state.section === 'edu' || state.section === 'contact';
+    const llmOn = (mobile && elapsed > 2.5) || state.section === 'project' || state.section === 'skills' || state.section === 'certs' || state.section === 'edu' || state.section === 'contact';
     const focus = focusFor[state.section] || '';
     layers.forEach((L) => {
       const showT = L.key === 'llm' ? (llmOn ? 1 : 0) : 1;
@@ -177,7 +181,7 @@ export function start(canvas, labelsEl) {
     // Camera: slow turn with scroll, slight drift with the pointer.
     view.px = lerp(view.px, state.px, k);
     view.py = lerp(view.py, state.py, k);
-    view.az = lerp(view.az, 0.78 + state.progress * 1.4 + view.px * 0.18, k);
+    view.az = mobile ? 0.78 + elapsed * 0.12 : lerp(view.az, 0.78 + state.progress * 1.4 + view.px * 0.18, k);
     view.el = lerp(view.el, 0.5 - state.progress * 0.12 - view.py * 0.08, k);
     const r = 15.5 * Math.max(1, 0.85 / camera.aspect); // pull back on narrow canvases so the stack fits
     camera.position.set(Math.sin(view.az) * Math.cos(view.el) * r, 1.9 + Math.sin(view.el) * r, Math.cos(view.az) * Math.cos(view.el) * r);
@@ -198,7 +202,7 @@ export function start(canvas, labelsEl) {
     raf = requestAnimationFrame(frame);
   };
 
-  const wake = () => { if (!raf && running) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const wake = () => { if (!raf && running && !paused) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
     wake();
@@ -217,5 +221,6 @@ export function start(canvas, labelsEl) {
   wake();
   return {
     set(next) { Object.assign(state, next); },
+    pause(p) { paused = p; wake(); },
   };
 }
