@@ -3,142 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aveepsit Chowdhury</title>
-<meta name="claude:search" content="A one-page resume website for a senior full-stack software engineer. It shows a headline, contact buttons, key results as large figures, work experience, a featured AI project, skills, certifications and education. It looks like a clean newspaper page with a red accent; other names: portfolio, CV site, personal homepage.">
-<meta name="description" content="Aveepsit Chowdhury, senior full-stack engineer: React, Node.js, NestJS and TypeScript on AWS and Azure.">
+<title>Aveepsit Chowdhury, senior full-stack engineer</title>
+<meta name="description" content="Aveepsit Chowdhury, senior full-stack engineer in Pune: React, Node.js, NestJS and TypeScript on AWS and Azure, now building with LLMs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#4b5560,#a9b6bd);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d5dde1,#2a3a42)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--slate)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.tab{display:inline-block;background:var(--red);color:#fff;font:600 14px Inter,sans-serif;padding:6px 12px;margin-top:28px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0;line-height:1.08}
-h1{font-size:clamp(38px,6vw,56px);margin-top:18px}
-.lede{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:14px 0 0;max-width:32ch}
-.intro{color:var(--mute);max-width:66ch;margin:16px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
-.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
-.cta a.main{background:var(--red);border-color:var(--red);color:#fff}
-.cta a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.mail{color:var(--mute);font-size:14px;margin:0 0 6px}
-header{border-bottom:3px solid var(--ink);padding-bottom:28px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;background:var(--panel);margin-top:28px}
-.fig{padding:18px 20px;border-left:1px solid var(--rule)}
-.fig:first-child{border-left:0}
-.fig b{display:block;font:700 clamp(30px,4vw,40px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
-.fig span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
-section{border-bottom:1px solid var(--rule);padding:34px 0}
-h2{font-size:30px;margin-bottom:18px}
-.job{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 24px;padding:18px 0;border-top:1px solid var(--rule)}
-.job:first-of-type{border-top:0;padding-top:0}
-@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}}
-.when{color:var(--mute);font-size:14px;padding-top:3px}
-.job h3{font-size:21px}
-.org{color:var(--slate);font-weight:600;margin:2px 0 6px}
-.job ul{margin:0;padding-left:18px}
-.job li{margin:3px 0}
-.feature{background:var(--panel);padding:22px 24px;border-top:3px solid var(--red)}
-.feature h3{font-size:24px}
-.feature .tag{font-size:13px;color:var(--slate);font-weight:600;margin:6px 0 10px}
-.feature ul{margin:0 0 14px;padding-left:18px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 36px}
-.sk{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
-.sk b{font-weight:600}
-.sk span{color:var(--mute)}
-.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}
-.certs li{padding:10px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px}
-.certs li span{color:var(--mute);font-size:14px;white-space:nowrap}
-footer{padding:34px 0 48px}
-footer h2{margin-bottom:8px}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fbfbfa,#121417);
+  --ink:light-dark(#16181d,#e8eaed);
+  --ink-2:light-dark(#474d57,#b4bac2);
+  --ink-3:light-dark(#646a74,#8f969f);
+  --line:light-dark(rgb(22 24 29 / .12),rgb(232 234 237 / .12));
+  --accent:light-dark(#0b57a4,#7db3ff);
+  --accent-hover:light-dark(#08467f,#a4caff);
+  --on-accent:light-dark(#ffffff,#0d1420);
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.page{max-width:880px;margin:0 auto;padding:0 24px}
+
+header{padding:96px 0 56px}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.01em;margin:0;overflow-wrap:break-word;min-width:0}
+.lede{font-size:clamp(19px,2.3vw,22px);line-height:1.5;color:var(--ink-2);max-width:42ch;margin:24px 0 0}
+.lede strong{color:var(--ink);font-weight:500}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--accent);color:var(--on-accent);border-radius:6px;font-weight:500;text-decoration:none}
+.btn:hover{background:var(--accent-hover);color:var(--on-accent)}
+.contact .plain{font-weight:500;padding:10px 0}
+.addr{font-family:var(--mono);font-size:14px;color:var(--ink-3)}
+
+section{border-top:1px solid var(--line);padding:48px 0}
+h2{font-size:26px;font-weight:500;line-height:1.2;margin:0 0 24px}
+h3{font-size:19px;font-weight:600;line-height:1.3;margin:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.9em;font-weight:500;color:var(--ink)}
+time,.date{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink-3)}
+
+.employer{margin:0 0 8px}
+.employer p{margin:4px 0 0;color:var(--ink-2)}
+.role,.rows>div,.certs li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line)}
+.role{padding:24px 0}
+.rows>div,.certs li{padding:12px 0}
+.role:first-of-type,.rows>div:first-child,.certs li:first-child{border-top:0;padding-top:0}
+.role time{padding-top:3px}
+.role ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2)}
+.role li{margin:6px 0;max-width:66ch}
+.role li::marker{color:var(--ink-3)}
+.school{margin:4px 0 0;color:var(--ink-2)}
+
+.project p{margin:8px 0 0;color:var(--ink-2);max-width:66ch}
+.project .meta{font-size:15px;color:var(--ink-3)}
+
+dl{margin:0}
+dt{font-weight:500}
+dd{margin:0;color:var(--ink-2)}
+.certs{list-style:none;margin:0;padding:0}
+.certs .date{padding-top:2px}
+
+footer{border-top:1px solid var(--line);padding:48px 0 96px}
+footer p{margin:0 0 24px;color:var(--ink-2);max-width:52ch}
+footer .contact{margin-top:0}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  header{padding:56px 0 40px}
+  section{padding:40px 0}
+  .role,.rows>div,.certs li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .role{padding:20px 0}
+  .addr{flex-basis:100%}
+}
+@media print{
+  :root{color-scheme:light}
+  body{font-size:11pt}
+  header{padding:0 0 16px}
+  section,footer{padding:16px 0}
+  .role{break-inside:avoid}
+  .btn{background:none;color:var(--ink);padding:0;min-height:0;text-decoration:underline}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
+
 <header>
-  <span class="tab">Senior full-stack engineer</span>
   <h1>Aveepsit Chowdhury</h1>
-  <p class="lede">Five years building cloud-native web platforms with React, Node.js, NestJS and TypeScript on AWS and Azure.</p>
-  <p class="intro">I build modular microservices, fast APIs, secure authentication and event-driven data pipelines for enterprise products, and I'm adding GenAI to that work with the OpenAI SDK and LangChain. Based in Pune, India, and looking for full-stack AI engineering roles.</p>
-  <div class="cta">
-    <a class="main" href="mailto:aveepsitchowdhury@gmail.com">Email me</a>
-    <a href="https://www.linkedin.com/in/aveepsit" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/aveepsit" target="_blank" rel="noopener">GitHub</a>
+  <p class="lede"><strong>Senior full-stack engineer in Pune.</strong> Over five years building React, Node.js and NestJS platforms on AWS and Azure, and now adding LLM features with the OpenAI SDK and LangChain. I'm looking for a full-stack AI engineering role.</p>
+  <div class="contact">
+    <a class="btn" href="mailto:aveepsitchowdhury@gmail.com">Email me</a>
+    <a class="plain" href="https://www.linkedin.com/in/aveepsit" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="plain" href="https://github.com/aveepsit" target="_blank" rel="noopener">GitHub</a>
+    <span class="addr">aveepsitchowdhury@gmail.com</span>
   </div>
-  <p class="mail">aveepsitchowdhury@gmail.com</p>
-  <div class="figs" id="figs"></div>
 </header>
 
-<section>
-  <h2>Experience</h2>
-  <div id="jobs"></div>
-</section>
+<section aria-labelledby="exp">
+  <h2 id="exp">Experience</h2>
+  <div class="employer">
+    <h3>Tata Consultancy Services</h3>
+    <p>Pune, since October 2020. Three roles, from backend developer to senior full-stack engineer.</p>
+  </div>
 
-<section>
-  <h2>AI project</h2>
-  <div class="feature">
-    <h3>Customer Complaint Manager</h3>
-    <div class="tag">GenAI, OpenAI SDK, Python, sentiment analysis. Work in progress.</div>
-    <ul>
-      <li>A GenAI tool that categorizes and prioritizes customer complaints automatically.</li>
-      <li>Talks to OpenAI and OpenAI-compatible APIs through the OpenAI SDK.</li>
-      <li>Categorizes complaints and routes them to the right team.</li>
-    </ul>
-    <div class="cta" style="margin:0"><a href="https://youtu.be/OW7M10YPp-g" target="_blank" rel="noopener">Watch the demo</a></div>
+  <div class="role">
+    <time>Apr 2023 to now</time>
+    <div>
+      <h3>Senior Full Stack Engineer</h3>
+      <ul>
+        <li>Built a Value Stream Analytics platform for manufacturing insights with React, Node.js and NestJS.</li>
+        <li>Shipped <span class="num">21+</span> modular REST API components.</li>
+        <li>Cut key API response times to under <span class="num">100 ms</span> with Redis caching and query optimization.</li>
+        <li>Built custom authentication for B2B and B2C users, with RBAC and ABAC access control.</li>
+        <li>Brought LCP under <span class="num">2 s</span> with lazy loading and caching.</li>
+        <li>Led <span class="num">100+</span> code reviews for <span class="num">12</span> engineers and coordinated releases with DevOps and stakeholders.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role">
+    <time>Sep 2021 to Apr 2023</time>
+    <div>
+      <h3>Full Stack Engineer</h3>
+      <ul>
+        <li>Built a GxP- and GDPR-compliant document management system with React and Express.js.</li>
+        <li>Added audit and tracking views so compliance users could follow each document's workflow.</li>
+        <li>Wrote APIs for multipart uploads and asynchronous blob processing.</li>
+        <li>Ran OCR keyword extraction at scale on pipelines built with Kafka and Amazon SQS.</li>
+        <li>Kept data in sync across Denodo, ServiceNow, Microsoft Graph and workforce systems.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role">
+    <time>Oct 2020 to Sep 2021</time>
+    <div>
+      <h3>Backend Developer</h3>
+      <ul>
+        <li>Built backend search with Spring Boot for a high-volume library search platform.</li>
+        <li>Designed the Oracle data models behind it.</li>
+        <li>Sped up search with custom Elasticsearch indexing, keyword management, tuned SQL and hybrid search logic.</li>
+        <li>Set up Playwright for automated testing and wrote unit tests in Jasmine.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <div class="skills" id="skills"></div>
+<section class="project" aria-labelledby="proj">
+  <h2 id="proj">Project in progress</h2>
+  <h3>Customer Complaint Manager</h3>
+  <p>A GenAI tool that sorts customer complaints by category and priority, then routes each one to the right team. It uses sentiment analysis and calls OpenAI and OpenAI-compatible APIs through the OpenAI SDK.</p>
+  <p class="meta">Python, OpenAI SDK. <a href="https://youtu.be/OW7M10YPp-g" target="_blank" rel="noopener">Watch the demo on YouTube</a></p>
 </section>
 
-<section>
-  <h2>Certifications</h2>
-  <ul class="certs" id="certs"></ul>
+<section aria-labelledby="skills">
+  <h2 id="skills">Skills</h2>
+  <dl class="rows">
+    <div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, Python, SQL, NoSQL</dd></div>
+    <div><dt>Frontend</dt><dd>React, Next.js, Redux, Material UI, Tailwind CSS, Bootstrap, HTML, CSS</dd></div>
+    <div><dt>Backend</dt><dd>Node.js, NestJS, Express.js, GraphQL, REST APIs, Swagger, microservices</dd></div>
+    <div><dt>AI and data</dt><dd>OpenAI SDK, LangChain, CrewAI, Databricks app development</dd></div>
+    <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, Azure Cosmos DB, Azure SQL, Redis, Elasticsearch</dd></div>
+    <div><dt>Cloud and DevOps</dt><dd>Azure, AWS, Docker, Kubernetes, Kafka, Amazon SQS, GitHub Actions, Terraform, CI/CD</dd></div>
+    <div><dt>Tools</dt><dd>Git, Jira, Postman, SonarQube, CodeQL, Checkmarx</dd></div>
+  </dl>
 </section>
 
-<section>
-  <h2>Education</h2>
-  <div class="job">
-    <div class="when">2016 to 2020</div>
+<section aria-labelledby="certs">
+  <h2 id="certs">Certifications</h2>
+  <ul class="certs">
+    <li><span class="date">Jun 2026</span><span>Databricks Data Analyst Associate</span></li>
+    <li><span class="date">May 2026</span><span>Microsoft Azure Developer (AZ-204)</span></li>
+    <li><span class="date">Jan 2026</span><span>GitHub Copilot (GH-300)</span></li>
+    <li><span class="date">Jan 2026</span><span>GitHub Actions (GH-200)</span></li>
+    <li><span class="date">Dec 2025</span><span>GitHub Foundations (GH-900)</span></li>
+    <li><span class="date">Oct 2025</span><span>Oracle OCI Certified Generative AI Professional</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="edu">
+  <h2 id="edu">Education</h2>
+  <div class="role">
+    <time>2016 to 2020</time>
     <div>
-      <h3>B.Tech, Computer Science and Engineering</h3>
-      <p class="org">West Bengal University of Technology (WBUT), Kolkata</p>
+      <h3>B.Tech in Computer Science and Engineering</h3>
+      <p class="school">West Bengal University of Technology, Kolkata</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <h2>Let's talk</h2>
-  <p class="intro" style="margin-top:0">Hiring for a full-stack or AI engineering role? Email is the fastest way to reach me.</p>
-  <div class="cta">
-    <a class="main" href="mailto:aveepsitchowdhury@gmail.com">Email me</a>
-    <a href="https://www.linkedin.com/in/aveepsit" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/aveepsit" target="_blank" rel="noopener">GitHub</a>
+  <h2>Contact</h2>
+  <p>Email is the fastest way to reach me.</p>
+  <div class="contact">
+    <a class="btn" href="mailto:aveepsitchowdhury@gmail.com">Email me</a>
+    <a class="plain" href="https://www.linkedin.com/in/aveepsit" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="plain" href="https://github.com/aveepsit" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <p class="mail">aveepsitchowdhury@gmail.com</p>
 </footer>
+
 </div>
-<script>
-{
-const figs=[["21+","modular REST API components delivered"],["< 100 ms","key API response times, via Redis caching"],["< 2 s","LCP after frontend performance work"],["100+","code reviews led for 12 engineers"]];
-document.getElementById('figs').innerHTML=figs.map(([n,t])=>`<div class="fig"><b>${n}</b><span>${t}</span></div>`).join('');
-const jobs=[
- ["Apr 2023 to present","Senior Full Stack Engineer","Tata Consultancy Services, Pune",["Built a Value Stream Analytics platform with React, Node.js and NestJS to deliver manufacturing insights.","Delivered 21+ modular REST API components, improving scalability, reuse and maintainability.","Cut key API response times to under 100 ms with Redis caching and query optimization.","Built custom authentication flows for B2B and B2C users with RBAC and ABAC controls.","Improved frontend performance with lazy loading and caching, reaching LCP under 2 seconds.","Led 100+ code reviews for 12 engineers and coordinated releases with DevOps and stakeholders."]],
- ["Sep 2021 to Apr 2023","Full Stack Engineer","Tata Consultancy Services, Pune",["Built a GxP- and GDPR-compliant document management system with React.js and Express.js.","Built audit and tracking views that improved workflow visibility for compliance users.","Engineered APIs for multipart uploads and asynchronous blob-processing workflows.","Built Kafka- and SQS-based OCR pipelines for resilient keyword extraction at scale.","Integrated Denodo, ServiceNow, MS Graph and workforce systems for data synchronization."]],
- ["Oct 2020 to Sep 2021","Backend Developer","Tata Consultancy Services, Pune",["Built scalable backend search systems with Spring Boot for a high-volume library search platform.","Designed Oracle data models for high performance and reliable retrieval.","Sped up search with custom Elasticsearch indexing and keyword management.","Optimized SQL queries and hybrid search logic to improve retrieval performance.","Set up Playwright for automated testing and wrote unit tests with Jasmine."]]
-];
-document.getElementById('jobs').innerHTML=jobs.map(([w,t,o,pts])=>`<div class="job"><div class="when">${w}</div><div><h3>${t}</h3><p class="org">${o}</p><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`).join('');
-const skills=[["Languages","TypeScript, JavaScript, Java, Python, SQL, NoSQL"],["Frontend","React.js, Next.js, Redux, Material UI, Tailwind CSS, Bootstrap, HTML, CSS"],["Backend","Node.js, NestJS, Express.js, GraphQL, REST APIs, Swagger, microservices"],["AI and data","OpenAI SDK, LangChain, CrewAI, Databricks app development"],["Databases","PostgreSQL, MongoDB, Azure Cosmos DB, Azure SQL, Redis, Elasticsearch"],["Cloud and DevOps","Azure, AWS, Docker, Kubernetes, Kafka, Amazon SQS, GitHub Actions, Terraform, CI/CD"],["Tools","Git, JIRA, Postman, SonarQube, CodeQL, Checkmarx"]];
-document.getElementById('skills').innerHTML=skills.map(([k,v])=>`<div class="sk"><b>${k}</b><span>${v}</span></div>`).join('');
-const certs=[["Databricks Data Analyst Associate","Jun 2026"],["Microsoft Azure Developer (AZ-204)","May 2026"],["GitHub Copilot (GH-300)","Jan 2026"],["GitHub Actions (GH-200)","Jan 2026"],["GitHub Foundations (GH-900)","Dec 2025"],["Oracle OCI Certified Generative AI Professional","Oct 2025"]];
-document.getElementById('certs').innerHTML=certs.map(([n,d])=>`<li>${n}<span>${d}</span></li>`).join('');
-}
-</script>
 </body>
 </html>
