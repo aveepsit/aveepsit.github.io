@@ -10,6 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
+  --bg:#f3f8fb;--panel:#e3eff6;--ink:#0e2233;--ink-2:#3a5468;--ink-3:#4f6878;
+  --line:rgb(14 34 51 / .12);--accent:#0a5bb0;--accent-hover:#084a90;--cyan:#0a7489;--on-accent:#ffffff;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@supports (color:light-dark(red,red)){
+:root{
   color-scheme:light dark;
   --bg:light-dark(#f3f8fb,#0c1822);
   --panel:light-dark(#e3eff6,#12232f);
@@ -21,9 +29,7 @@
   --accent-hover:light-dark(#084a90,#9ccaff);
   --cyan:light-dark(#0a7489,#45cfe0);
   --on-accent:light-dark(#ffffff,#0c1822);
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
+}
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
