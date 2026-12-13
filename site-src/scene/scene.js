@@ -207,7 +207,7 @@ export function start(canvas, labelsEl, opts = {}) {
     running = !document.hidden;
     wake();
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  const recolor = () => {
     readPalette();
     layers.forEach((L) => {
       L.plateMat.color.copy(palette.panel);
@@ -216,7 +216,10 @@ export function start(canvas, labelsEl, opts = {}) {
     });
     linkMat.color.copy(palette.line);
     packetMat.color.copy(palette.cyan);
-  });
+    wake();
+  };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+  addEventListener('themechange', recolor);
 
   wake();
   return {

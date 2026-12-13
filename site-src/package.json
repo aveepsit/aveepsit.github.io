@@ -1,0 +1,1 @@
+{"name":"aveepsit-site","private":true,"version":"1.0.0","scripts":{"build":"next build"},"dependencies":{"framer-motion":"^11.11.17","next":"^15.5.29","react":"^18.3.1","react-dom":"^18.3.1"}}
